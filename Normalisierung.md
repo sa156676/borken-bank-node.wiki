@@ -55,7 +55,7 @@ Es gilt:
 usw.
 ```
 
-CD - Sammlung (_**Künstlername**_, Geburtsdatum,_** CD - Titel**_, Label, Landkürzel, Land,_** Liedname**_, Spieldauer)
+1NF_CD - Sammlung (_Künstlername_, Geburtsdatum, _CD - Titel_, Label, Landkürzel, Land, _Liedname_, Spieldauer)
 
 ## Forderungen der 2NF nach Codd
 * Die Tabelle muss bereits in 1NF sein
@@ -69,11 +69,13 @@ Konkret: "Können Sie mir das Geburtsdatum nennen, wenn ich den Künstlername 'S
 <p>Antwort: "Ja." --> Also hängt das Geburtsdatum nur vom Künstlernamen ab.</p>
 <p> Wenn die Antwort "Ja" ist, dann wird jetzt das Nichtschlüsselattribut in eine neue Tabelle verschoben. Der Künstlername wird zum Primärschlüsselattribut der neuen Tabelle. Die Tabellen sehen jetzt so aus:
 
-CD - Sammlung (_**Künstlername**_,_**CD - Titel**_,_**Liedname**_,)
+```
+2NF_CD - Sammlung (_Künstlername_, _CD - Titel_, _Liedname_,)
 
-Künstler (_**Künstlername**_, Geburtsdatum)
+2NF_Künstler (_Künstlername_, Geburtsdatum)
 
-KünstlerCD (_**Künstlername**_, _**CD-Titel**_, Label, Landkürzel, Land,  Spieldauer)
+2NF_KünstlerCD (_Künstlername_, _CD-Titel_, Label, Landkürzel, Land,  Spieldauer)
+```
 
 ## Forderungen der 3NF nach Codd
 
@@ -81,6 +83,38 @@ KünstlerCD (_**Künstlername**_, _**CD-Titel**_, Label, Landkürzel, Land,  Spi
 * Es darf keine Abhängigkeiten zwischen Nichtschlüsselattributen geben. 
 
 Für jedes Nichtschlüsselattribut ist die Frage zu stellen: "Können Sie mir den Wert nennen, wenn ich den Wert eines anderen Nichtschlüsselattributs gebe?
+<p>Konkret:" Können Sie mir das Land nennen, wenn ich ihnen "DE" gebe?"</p>
+
+```
+3NF_CD - Sammlung (_Künstlername_, _CD - Titel_, _Liedname_,)
+
+3NF_Künstler (_Künstlername_, Geburtsdatum)
+
+3NF_KünstlerCD (_Künstlername_, _CD-Titel_, Label, Spieldauer)
+
+3NF_Land (_Landkürzel_, Land)
+
+3NF_Label (_Label_, Landkürzel)
+
+```
+<p>Die Tabelle CD - Sammlung hat keine NS-Attribute. Also ist die Tabelle automatisch in 3NF, sobald sie in 2NF ist.</p>
+<p>Die Tabelle Künstler hat nur ein NS-Attribut. Also ist die Tabelle automatisch in 3NF, sobald sie in 2NF ist</p>
+<p>Das Land ist abhängig vom Landkürzel. Konkret: Wenn ich "DE" gebe, dann ist die Antwort eindeutig "Deutschland".</p>
+
+* Das abhängige Attribut wird nun ausgeschnitten und in eine neue Tabelle eingefügt. 
+* Dasjenige Attribut, von dem das Abhängige abhängt, wird zum Schlüssel in der neuen Tabelle
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
