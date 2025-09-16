@@ -14,10 +14,17 @@
 ```
 1NF_Zeugnis (_Nachname_, _Vorname_, _Schuljahr_, _Halbjahr_, _Geburtsdatum_, _Fächer_, Beruf, Fachklasse, Fehlstd, UnentschFehlstd, Noten, Zeugnisdatum, Bestanden, Schulleitung, Klassenleitung, Bemerkung, Ausstellungsort, Lernbereich)
 
-Student(_Nachname_, _Vorname_, _Geburtsdatum_, Geburtsort)
+2NF_Student (_Nachname_, _Vorname_, _Geburtsdatum_, Geburtsort)
+2NF_Zeugnis (_Nachname_, _Vorname_, _Geburtsdatum_, _Zeugisdatum_, Fehlstd, UnentschFehlstd, Bestanden, Schulleitung, Bemerkung, Ausstellungsort, ) 
+2NF_Klasse  (_Fachklasse_, _Schuljahr_, Klassenleitung, Beruf)
+2NF_ZeugnisFach (_Nachname_, _Vorname_, _Geburtsdatum_, _Zeugisdatum_, _Fach_, Note)
+2NF_Fach (_Fach_, Lernbereich)
+
 
 
 ```
+## Bringe die Tabelle nach 3NF! 
+
 
 
 
